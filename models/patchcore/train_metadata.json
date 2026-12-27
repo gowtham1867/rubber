@@ -1,0 +1,31 @@
+{
+  "checkpoint_path": "D:\\Industry\\industrialll\\models\\patchcore\\patchcore_irudd_bank.pt",
+  "checkpoint_file_size_mb": 64.31,
+  "anomalib_version": "2.9.1",
+  "torch_version": "2.11.0+cu128",
+  "python_version": "3.12.16",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "backbone": "wide_resnet50_2",
+  "layers": [
+    "layer2",
+    "layer3"
+  ],
+  "pre_trained": true,
+  "num_neighbors": 9,
+  "coreset_method": "anomalib KCenterGreedy",
+  "coreset_sampling_ratio": 0.01,
+  "candidate_patches_used": 1400,
+  "groups_represented": 56,
+  "total_raw_embeddings": 1097600,
+  "embedding_dim": 1536,
+  "final_memory_bank_shape": [
+    10976,
+    1536
+  ],
+  "final_memory_bank_tensor_mb": 64.31,
+  "feature_extraction_sec": 8.06,
+  "coreset_sampling_sec": 147.81,
+  "total_training_sec": 155.88,
+  "seed": 42,
+  "contamination_caveat": "Memory bank was constructed from candidate-normal patches (annotation-excluded + YOLO conf<0.10 + rubber-ROI + cut-end filtered). Some undetected defects may remain in the bank."
+}

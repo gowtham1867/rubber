@@ -1,0 +1,35 @@
+# YOLO11s Deployed Model Configuration (Immutable)
+model_name: "yolo11s_960_strided4"
+model_version: "1.0.0"
+architecture: "YOLO11s"
+task: "detect"
+framework: "ultralytics>=8.4.0"
+trained_with_ultralytics: "8.4.261"
+
+weights_file: "best.pt"
+file_size_mb: 18.32
+file_size_bytes: 19208602
+sha256: "95CC2EADC7B1C7B5FDB4051591D19224DEA8EF30A190D25DF7016F9A7317F926"
+
+classes:
+  0: "defect"
+num_classes: 1
+
+inference:
+  imgsz: 960
+  conf_threshold: 0.25
+  iou_threshold: 0.50
+  nms: true
+
+provenance:
+  dataset: "IRuDD (ICECCME 2026) — leak-free group-aware split"
+  training_split: "train_stride4 (3,659 images, 58 acquisition groups)"
+  init_weights: "yolo11s.pt (COCO pretrained)"
+  best_val_epoch: 17
+  val_map50: 0.5530
+  val_map50_95: 0.2236
+  test_map50: 0.4629
+  test_map50_95: 0.1673
+  test_precision: 0.5184
+  test_recall: 0.4910
+  test_f1_best: 0.5050

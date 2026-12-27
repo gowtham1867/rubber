@@ -1,0 +1,61 @@
+# Anomalib PatchCore Deployed Model Configuration (Immutable)
+model_name: "patchcore_irudd_wrn50_bank"
+model_version: "1.0.0"
+architecture: "PatchCore (Wide ResNet-50-2)"
+task: "anomaly_detection"
+framework: "anomalib>=2.9.0"
+trained_with_anomalib: "2.9.1"
+
+weights_file: "patchcore_irudd_bank.pt"
+file_size_mb: 64.31
+file_size_bytes: 67438916
+sha256: "A62D0392581F237AE8D8F282E887E716F36400B415626242D202ACEA1C69C093"
+
+thresholds_file: "frozen_thresholds.json"
+thresholds_sha256: "931FD240C43D62BE22ABFB9057667C63C15A6321C63541C4D09A7B7683D7E876"
+
+backbone:
+  name: "wide_resnet50_2"
+  timm_hub_id: "timm/wide_resnet50_2.racm_in1k"
+  pre_trained: true
+  auto_download_note: >-
+    The ImageNet-pretrained wide_resnet50_2 backbone weights (~263 MB safetensors)
+    are automatically downloaded and cached by timm/Hugging Face Hub on first load.
+    The trained IRuDD memory bank is bundled locally in patchcore_irudd_bank.pt.
+  feature_layers:
+    - "layer2"
+    - "layer3"
+
+memory_bank:
+  shape: [10976, 1536]
+  dtype: "float32"
+  num_neighbors: 9
+  coreset_method: "anomalib KCenterGreedy"
+  coreset_sampling_ratio: 0.01
+  seed: 42
+
+preprocessing:
+  input_size: 224
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+  roi_x0_norm: 0.15
+  roi_x1_norm: 0.85
+  roi_y0_norm: 0.00
+  roi_y1_norm: 1.00
+  roi_infer_width: 448
+  roi_infer_height: 480
+
+frozen_thresholds:
+  heatmap_vmin: 28.4121
+  heatmap_vmax: 54.4283
+  pixel_threshold_frozen: 45.3057
+  image_threshold_frozen: 64.9385
+
+provenance:
+  training_data: "1,400 balanced candidate-normal patches from 56 IRuDD training groups"
+  contamination_caveat: >-
+    Weakly supervised candidate-normal training (annotation-excluded + YOLO conf<0.10
+    + ROI/cut-end filtered). NOT verified normal-only data.
+  score_interpretation: >-
+    Anomaly scores are uncalibrated nearest-neighbor feature distances, NOT probabilities.
+    On IRuDD fixture frames, static outer edges dominate image-level max scores.

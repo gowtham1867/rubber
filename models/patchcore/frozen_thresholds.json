@@ -1,0 +1,10 @@
+{
+  "source_split": "val (frozen before test evaluation)",
+  "method": "pixel_threshold = val ROI 97th percentile; heatmap scale = val ROI [p2, p99.5]; image_threshold = val median",
+  "heatmap_vmin": 28.4121,
+  "heatmap_vmax": 54.4283,
+  "pixel_threshold_frozen": 45.3057,
+  "image_threshold_frozen": 64.9385,
+  "val_roi_pixel_mean": 35.3923,
+  "val_roi_pixel_std": 4.2841
+}

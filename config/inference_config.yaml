@@ -1,0 +1,32 @@
+# Unified Inference & Deployment Configuration
+# Preserves exact verified parameters from training/evaluation (NO retraining or threshold changes).
+
+model_version: "irudd-yolo11s-patchcore-v1.0.0"
+
+device: "auto"  # "auto" selects CUDA when available, otherwise falls back cleanly to CPU
+
+yolo:
+  weights_path: "models/yolo/best.pt"
+  config_path: "models/yolo/model_config.yaml"
+  imgsz: 960
+  conf_threshold: 0.25
+  iou_threshold: 0.50
+  class_names:
+    0: "defect"
+
+patchcore:
+  weights_path: "models/patchcore/patchcore_irudd_bank.pt"
+  thresholds_path: "models/patchcore/frozen_thresholds.json"
+  config_path: "models/patchcore/model_config.yaml"
+  # Default IRuDD fixture crop; set full_frame_roi=true for pre-cropped rubber sheets
+  default_full_frame_roi: false
+
+preprocessing:
+  min_image_dim: 64
+  max_image_dim: 8000
+  allowed_extensions: [".jpg", ".jpeg", ".png", ".bmp", ".tif", ".tiff", ".webp"]
+
+outputs:
+  directory: "outputs"
+  save_visualizations: true
+  heatmap_alpha: 0.45

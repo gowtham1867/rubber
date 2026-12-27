@@ -1,0 +1,30 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Runtime API outputs (keep examples/output committed)
+outputs/
+results/inference/
+
+# Temporary files & caches
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+.env
+*.pem
+*.key
+
+# IDE settings
+.vscode/
+.idea/
+
+# Never accidentally commit raw datasets or training caches
+dataset/
+archive/
+*.cache

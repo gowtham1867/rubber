@@ -1,0 +1,24 @@
+# Consistent cross-platform text line endings
+* text=auto eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+
+# Preserve exact bytes of checksum-verified metadata files
+models/patchcore/frozen_thresholds.json -text
+
+# Binary files (do NOT alter line endings)
+# Note: Both model files (18.32 MB and 64.31 MB) are under GitHub's 100 MB single-file hard limit,
+# so they are stored directly in Git to avoid requiring git-lfs or hitting free-tier LFS bandwidth quotas.
+*.pt binary
+*.pth binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.bmp binary
