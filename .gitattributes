@@ -10,7 +10,7 @@
 *.ps1 text eol=crlf
 
 # Preserve exact bytes of checksum-verified metadata files
-models/patchcore/frozen_thresholds.json -text
+models/patchcore/frozen_thresholds.json -text -eol binary
 
 # Binary files (do NOT alter line endings)
 # Note: Both model files (18.32 MB and 64.31 MB) are under GitHub's 100 MB single-file hard limit,
