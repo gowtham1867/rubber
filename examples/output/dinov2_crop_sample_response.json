@@ -1,0 +1,118 @@
+{
+  "success": true,
+  "status": "success",
+  "filename": "external_sample.jpg",
+  "image_resolution_wh": [
+    1011,
+    638
+  ],
+  "dinov2": {
+    "model_id": "facebook/dinov2-base",
+    "model_type": "frozen_pretrained_feature_extractor",
+    "fine_tuned": false,
+    "mode": "crop",
+    "input_size": 224,
+    "applied_crop_xyxy": [
+      281,
+      193,
+      331,
+      244
+    ],
+    "embedding_dim": 768,
+    "patch_size": 14,
+    "l2_norm": 1.0,
+    "is_finite": true,
+    "reference_index": "defect_crop_cls",
+    "reference_index_size": 1134,
+    "top_k": 5,
+    "max_cosine_similarity": 0.3811,
+    "nearest_neighbors": [
+      {
+        "rank": 1,
+        "cosine_similarity": 0.3811,
+        "defect_idx": 416,
+        "image_id": 5255,
+        "stem": "5255",
+        "group_id": 27,
+        "size_cat": "small",
+        "bw_px": 14.5,
+        "bh_px": 16.6,
+        "area_px": 241.6,
+        "unsupervised_visual_cluster_id": 1
+      },
+      {
+        "rank": 2,
+        "cosine_similarity": 0.368,
+        "defect_idx": 403,
+        "image_id": 5245,
+        "stem": "5245",
+        "group_id": 27,
+        "size_cat": "small",
+        "bw_px": 17.9,
+        "bh_px": 16.6,
+        "area_px": 297.9,
+        "unsupervised_visual_cluster_id": 0
+      },
+      {
+        "rank": 3,
+        "cosine_similarity": 0.3518,
+        "defect_idx": 282,
+        "image_id": 2942,
+        "stem": "2942",
+        "group_id": 14,
+        "size_cat": "small",
+        "bw_px": 19.5,
+        "bh_px": 15.6,
+        "area_px": 304.6,
+        "unsupervised_visual_cluster_id": 0
+      },
+      {
+        "rank": 4,
+        "cosine_similarity": 0.3515,
+        "defect_idx": 405,
+        "image_id": 5247,
+        "stem": "5247",
+        "group_id": 27,
+        "size_cat": "small",
+        "bw_px": 17.9,
+        "bh_px": 16.6,
+        "area_px": 297.9,
+        "unsupervised_visual_cluster_id": 0
+      },
+      {
+        "rank": 5,
+        "cosine_similarity": 0.3483,
+        "defect_idx": 186,
+        "image_id": 2287,
+        "stem": "2287",
+        "group_id": 12,
+        "size_cat": "small",
+        "bw_px": 31.2,
+        "bh_px": 26.4,
+        "area_px": 824.1,
+        "unsupervised_visual_cluster_id": 0
+      }
+    ],
+    "nearest_visual_cluster": {
+      "unsupervised_visual_cluster_id": 0,
+      "vote_count": 4,
+      "top_k": 5,
+      "vote_share": 0.8,
+      "note": "Majority vote among top-K nearest IRuDD defect crops (unsupervised K-means k=4). NOT a verified defect class or label."
+    },
+    "device": "cuda",
+    "inference_ms": 28.61,
+    "embedding_preview": [
+      0.006684,
+      -0.063909,
+      0.041557,
+      -0.014422,
+      0.001532,
+      -0.02554,
+      0.051858,
+      -0.031764
+    ],
+    "limitations_note": "DINOv2 (facebook/dinov2-base) is deployed as a FROZEN pretrained feature extractor for embedding extraction and cosine-similarity retrieval \u2014 NOT fine-tuned, NOT an object detector, and NOT a calibrated defect probability model. Unsupervised cluster IDs (0-3) describe visual/contextual groupings (not verified defect classes). Whole-image similarity can be dominated by background/fixtures (IRuDD mean cos=0.9073); crop mode around a defect box provides much cleaner pattern similarity."
+  },
+  "error": null
+}

@@ -1,0 +1,21 @@
+{
+  "model_id": "facebook/dinov2-base",
+  "hidden_dim": 768,
+  "patch_size": 14,
+  "whole_image_input_size": 518,
+  "patch_grid": "37x37",
+  "crop_input_size": 224,
+  "split_used": "test",
+  "n_whole_images": 603,
+  "n_unique_groups": 11,
+  "n_defects": 1134,
+  "defect_size_counts": {
+    "small": 998,
+    "medium": 121,
+    "large": 15
+  },
+  "elapsed_sec": 21.01,
+  "device": "cuda",
+  "normalized": true,
+  "note": "Pretrained frozen DINOv2 embeddings; no training performed."
+}

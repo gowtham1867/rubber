@@ -21,6 +21,16 @@ patchcore:
   # Default IRuDD fixture crop; set full_frame_roi=true for pre-cropped rubber sheets
   default_full_frame_roi: false
 
+dinov2:
+  model_dir: "models/dinov2"
+  config_path: "models/dinov2/model_config.yaml"
+  model_id: "facebook/dinov2-base"
+  whole_image_size: 518
+  crop_image_size: 224
+  crop_pad_factor: 1.8
+  crop_min_side_px: 48
+  default_top_k: 5
+
 preprocessing:
   min_image_dim: 64
   max_image_dim: 8000

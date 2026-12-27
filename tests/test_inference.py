@@ -179,10 +179,89 @@ def test_fastapi_endpoints() -> None:
     print("[PASS] FastAPI /health, /predict, /predict/yolo, /predict/patchcore, /predict/batch, static /outputs, errors")
 
 
+def test_dinov2_inference_and_api() -> None:
+    import json
+    from api.app import app
+    from inference.dinov2_inference import DINOv2Inference
+    from inference.preprocessing import load_image_input
+
+    ext_img = PROJECT_ROOT / "examples" / "input" / "external_sample.jpg"
+    irudd_img = PROJECT_ROOT / "examples" / "input" / "irudd_test_8784.jpg"
+    ext_bgr, _ = load_image_input(ext_img)
+    ir_bgr, _ = load_image_input(irudd_img)
+
+    # GPU / auto inference
+    dino = DINOv2Inference(device="auto")
+    r_whole = dino.predict(ext_bgr, mode="whole_image", top_k=5)
+    r_crop = dino.predict(ext_bgr, mode="crop", top_k=5, crop_box=(292.0, 205.4, 320.0, 231.2))
+    r_ir = dino.predict(ir_bgr, mode="crop", top_k=5, crop_box=(559.0, 12.6, 605.3, 66.9))
+    r_emb = dino.predict(ext_bgr, mode="crop", top_k=3, crop_box=(292.0, 205.4, 320.0, 231.2), include_embedding=True)
+
+    assert r_whole["is_finite"] is True and abs(r_whole["l2_norm"] - 1.0) < 1e-4
+    assert r_crop["is_finite"] is True and abs(r_crop["l2_norm"] - 1.0) < 1e-4
+    assert r_crop["fine_tuned"] is False and r_crop["model_type"] == "frozen_pretrained_feature_extractor"
+    assert len(r_emb["embedding"]) == 768 and all(np.isfinite(r_emb["embedding"]))
+    print(
+        f"[PASS] DINOv2 {dino.device_str} whole_image: max_sim={r_whole['max_cosine_similarity']}, "
+        f"{r_whole['inference_ms']} ms"
+    )
+    print(
+        f"[PASS] DINOv2 {dino.device_str} crop (external pit): max_sim={r_crop['max_cosine_similarity']}, "
+        f"cluster={r_crop['nearest_visual_cluster']['unsupervised_visual_cluster_id']}, "
+        f"{r_crop['inference_ms']} ms"
+    )
+    print(
+        f"[PASS] DINOv2 {dino.device_str} crop (IRuDD 8784): max_sim={r_ir['max_cosine_similarity']}, "
+        f"top1_group={r_ir['nearest_neighbors'][0]['group_id']}, {r_ir['inference_ms']} ms"
+    )
+
+    # CPU fallback
+    dino_cpu = DINOv2Inference(device="cpu")
+    r_cpu = dino_cpu.predict(ext_bgr, mode="crop", top_k=5, crop_box=(292.0, 205.4, 320.0, 231.2))
+    assert r_cpu["is_finite"] is True and r_cpu["device"] == "cpu"
+    print(
+        f"[PASS] DINOv2 CPU fallback crop: max_sim={r_cpu['max_cosine_similarity']}, "
+        f"{r_cpu['inference_ms']} ms"
+    )
+
+    # FastAPI endpoint tests
+    client = TestClient(app)
+    ext_bytes = ext_img.read_bytes()
+
+    rh = client.get("/health")
+    assert rh.status_code == 200
+    h = rh.json()
+    assert h["dinov2_artifacts_exist"] is True and "dinov2" in h["available_components"]
+
+    rd_crop = client.post(
+        "/predict/dinov2?mode=crop&top_k=5&crop_box=292.0,205.4,320.0,231.2",
+        files={"file": ("external_sample.jpg", ext_bytes, "image/jpeg")},
+    )
+    assert rd_crop.status_code == 200
+    rd_whole = client.post(
+        "/predict/dinov2?mode=whole_image&top_k=5",
+        files={"file": ("external_sample.jpg", ext_bytes, "image/jpeg")},
+    )
+    assert rd_whole.status_code == 200
+
+    # Negative cases
+    assert client.post("/predict/dinov2", files={"file": ("bad.jpg", b"not-an-image", "image/jpeg")}).status_code == 400
+    assert client.post("/predict/dinov2?crop_box=1,2,3", files={"file": ("e.jpg", ext_bytes, "image/jpeg")}).status_code == 400
+    assert client.post("/predict/dinov2").status_code == 422
+
+    # Verify /health reflects dinov2_loaded=True
+    assert client.get("/health").json()["dinov2_loaded"] is True
+
+    out_json = PROJECT_ROOT / "examples" / "output" / "dinov2_crop_sample_response.json"
+    out_json.write_text(json.dumps(rd_crop.json(), indent=2), encoding="utf-8")
+    print("[PASS] FastAPI POST /predict/dinov2 (crop, whole_image, 400/422 errors, /health) & sample JSON saved")
+
+
 if __name__ == "__main__":
     assert verify_all(), "Artifact verification failed"
     test_training_independence()
     test_model_loading_and_inference()
     test_cpu_fallback()
     test_fastapi_endpoints()
+    test_dinov2_inference_and_api()
     print("\nALL DEPLOYMENT VALIDATION TESTS PASSED.")

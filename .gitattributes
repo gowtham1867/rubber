@@ -11,12 +11,15 @@
 
 # Preserve exact bytes of checksum-verified metadata files
 models/patchcore/frozen_thresholds.json -text -eol binary
+models/dinov2/defect_index_metadata.csv -text -eol binary
+models/dinov2/whole_image_index_metadata.csv -text -eol binary
 
 # Binary files (do NOT alter line endings)
-# Note: Both model files (18.32 MB and 64.31 MB) are under GitHub's 100 MB single-file hard limit,
+# Note: All model & embedding files are well under GitHub's 100 MB single-file hard limit,
 # so they are stored directly in Git to avoid requiring git-lfs or hitting free-tier LFS bandwidth quotas.
 *.pt binary
 *.pth binary
+*.npy binary
 *.jpg binary
 *.jpeg binary
 *.png binary

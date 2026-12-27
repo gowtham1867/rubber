@@ -1,0 +1,71 @@
+# DINOv2 Visual Representation & Similarity Reference Configuration (Immutable)
+model_name: "dinov2_base_irudd_similarity_index"
+model_version: "1.0.0"
+model_id: "facebook/dinov2-base"
+model_type: "frozen_pretrained_feature_extractor"
+architecture: "ViT-B/14 (DINOv2)"
+fine_tuned: false
+trained_from_scratch: false
+framework: "transformers>=4.40.0"
+experiment_transformers_version: "5.27.1"
+
+backbone:
+  source: "Hugging Face Hub (Meta AI official checkpoint)"
+  hub_id: "facebook/dinov2-base"
+  hidden_dim: 768
+  patch_size: 14
+  auto_download_note: >-
+    The generic pretrained facebook/dinov2-base backbone (~330 MB safetensors)
+    is automatically downloaded and cached by Hugging Face transformers on first
+    DINOv2 request and is NOT committed to Git.
+
+preprocessing:
+  whole_image_size: 518
+  patch_grid: "37x37"
+  crop_image_size: 224
+  crop_pad_factor: 1.8
+  crop_min_side_px: 48
+  l2_normalize: true
+
+reference_artifacts:
+  defect_crop_embeddings:
+    file: "defect_crop_cls.npy"
+    shape: [1134, 768]
+    dtype: "float32"
+    size_bytes: 3483776
+    sha256: "24C212D624D58A23D02289D141E8107EC926670E02E1AF5978FA1FDF2507FE9D"
+  defect_metadata:
+    file: "defect_index_metadata.csv"
+    rows: 1134
+    size_bytes: 135190
+    sha256: "6C6808958F3EE28114BA00219BC11FA398F62CD7BB44FD741BC7524DE5A19004"
+  whole_image_embeddings:
+    file: "whole_image_cls.npy"
+    shape: [603, 768]
+    dtype: "float32"
+    size_bytes: 1852544
+    sha256: "E9B8C4E15887CD172235CA2F2C7AC029CBD19039316003E877BC285A9857CAB0"
+  whole_image_metadata:
+    file: "whole_image_index_metadata.csv"
+    rows: 603
+    size_bytes: 16323
+    sha256: "437302F7811DE995A2325EE4737231DDE7FEB172BECE5A6905D541AED56E4DEA"
+
+provenance:
+  source_split: "IRuDD untouched test split (11 unseen acquisition groups, Phase 4)"
+  extraction_elapsed_sec: 21.01
+  n_whole_images: 603
+  n_defects: 1134
+  defect_size_counts:
+    small: 998
+    medium: 121
+    large: 15
+  unsupervised_kmeans_best_k: 4
+  unsupervised_kmeans_cosine_silhouette: 0.1650
+  cross_group_top5_size_consistency_crop_cls: 0.8972
+  limitations: >-
+    DINOv2 is deployed strictly as a frozen pretrained feature extractor for
+    visual similarity and nearest-neighbor retrieval — NOT as a defect detector
+    or calibrated classifier. Whole-image CLS is heavily influenced by static
+    camera fixtures (mean similarity 0.9073). Unsupervised clusters (0-3) are
+    NOT verified defect classes because IRuDD provides only one defect label.

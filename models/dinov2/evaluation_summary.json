@@ -1,0 +1,159 @@
+{
+  "extraction": {
+    "model_id": "facebook/dinov2-base",
+    "hidden_dim": 768,
+    "patch_size": 14,
+    "whole_image_input_size": 518,
+    "patch_grid": "37x37",
+    "crop_input_size": 224,
+    "split_used": "test",
+    "n_whole_images": 603,
+    "n_unique_groups": 11,
+    "n_defects": 1134,
+    "defect_size_counts": {
+      "small": 998,
+      "medium": 121,
+      "large": 15
+    },
+    "elapsed_sec": 21.01,
+    "device": "cuda",
+    "normalized": true,
+    "note": "Pretrained frozen DINOv2 embeddings; no training performed."
+  },
+  "similarity_and_retrieval": [
+    {
+      "representation": "whole_image_cls",
+      "n_samples": 603,
+      "global_mean_sim": 0.9073,
+      "global_std_sim": 0.0527,
+      "same_group_mean_sim": 0.9591,
+      "same_group_pairs": 17517,
+      "cross_group_mean_sim": 0.9018,
+      "cross_group_pairs": 163986,
+      "sim_gap_same_minus_cross": 0.0574,
+      "top1_same_group_rate": 0.9967,
+      "top5_any_same_group_rate": 0.9967,
+      "mean_top1_cross_group_sim": 0.9615
+    },
+    {
+      "representation": "defect_crop_cls",
+      "n_samples": 1134,
+      "global_mean_sim": 0.5641,
+      "global_std_sim": 0.128,
+      "same_group_mean_sim": 0.6019,
+      "same_group_pairs": 72913,
+      "cross_group_mean_sim": 0.5592,
+      "cross_group_pairs": 569498,
+      "sim_gap_same_minus_cross": 0.0427,
+      "top1_same_group_rate": 0.7892,
+      "top5_any_same_group_rate": 0.9427,
+      "mean_top1_cross_group_sim": 0.8377
+    },
+    {
+      "representation": "defect_patch_pooled",
+      "n_samples": 1134,
+      "global_mean_sim": 0.5647,
+      "global_std_sim": 0.1436,
+      "same_group_mean_sim": 0.636,
+      "same_group_pairs": 72913,
+      "cross_group_mean_sim": 0.5556,
+      "cross_group_pairs": 569498,
+      "sim_gap_same_minus_cross": 0.0805,
+      "top1_same_group_rate": 0.9215,
+      "top5_any_same_group_rate": 0.9727,
+      "mean_top1_cross_group_sim": 0.8744
+    }
+  ],
+  "cross_group_top5_size_category_consistency": {
+    "defect_crop_cls": 0.8972,
+    "defect_patch_pooled": 0.873,
+    "random_baseline": 0.7861
+  },
+  "clustering": {
+    "pca_explained_variance": {
+      "Whole-Image CLS": {
+        "var_pc1": 0.2404,
+        "var_pc2": 0.1791,
+        "var_top10_sum": 0.7826
+      },
+      "Defect-Crop CLS": {
+        "var_pc1": 0.1172,
+        "var_pc2": 0.1005,
+        "var_top10_sum": 0.512
+      },
+      "Patch-Pooled Defect": {
+        "var_pc1": 0.1649,
+        "var_pc2": 0.1456,
+        "var_top10_sum": 0.7061
+      }
+    },
+    "kmeans_silhouette_by_k": {
+      "2": 0.1645,
+      "3": 0.146,
+      "4": 0.165,
+      "5": 0.1316,
+      "6": 0.1437,
+      "7": 0.1431,
+      "8": 0.1381,
+      "9": 0.1488,
+      "10": 0.1336
+    },
+    "best_k": 4,
+    "best_kmeans_cosine_silhouette": 0.165,
+    "cluster_sizes": {
+      "0": 312,
+      "1": 347,
+      "2": 230,
+      "3": 245
+    },
+    "structure_silhouettes_cosine": {
+      "by_defect_size_category": 0.0992,
+      "by_brightness_tercile": 0.0254,
+      "by_acquisition_group_multi_sample": -0.1091
+    },
+    "interpretation_note": "IRuDD has only one verified defect class and no subcategory ground truth. Clusters represent unsupervised visual groupings (which may reflect defect morphology, lighting, rubber texture, or product type) and must NOT be claimed as verified defect types."
+  },
+  "cluster_profiles": [
+    {
+      "cluster_id": 0,
+      "n_defects": 312,
+      "n_unique_groups": 9,
+      "mean_area_px": 368.21,
+      "median_area_px": 304.6,
+      "mean_brightness": 175.07,
+      "mean_contrast": 11.41,
+      "pct_small": 97.4
+    },
+    {
+      "cluster_id": 1,
+      "n_defects": 347,
+      "n_unique_groups": 9,
+      "mean_area_px": 502.6,
+      "median_area_px": 264.0,
+      "mean_brightness": 129.11,
+      "mean_contrast": 11.07,
+      "pct_small": 89.0
+    },
+    {
+      "cluster_id": 2,
+      "n_defects": 230,
+      "n_unique_groups": 9,
+      "mean_area_px": 1760.36,
+      "median_area_px": 361.8,
+      "mean_brightness": 139.82,
+      "mean_contrast": 34.64,
+      "pct_small": 65.2
+    },
+    {
+      "cluster_id": 3,
+      "n_defects": 245,
+      "n_unique_groups": 9,
+      "mean_area_px": 365.08,
+      "median_area_px": 285.3,
+      "mean_brightness": 133.25,
+      "mean_contrast": 23.73,
+      "pct_small": 95.9
+    }
+  ],
+  "detection_map_note": "YOLO detection metrics (Precision, Recall, mAP@50, mAP@50-95) are NOT reported for DINOv2 because DINOv2 is evaluated strictly as a frozen self-supervised visual representation & similarity model, not a trained object detector."
+}

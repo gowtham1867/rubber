@@ -37,6 +37,9 @@ def verify_all() -> bool:
 
     yolo_cfg = yaml.safe_load((PROJECT_ROOT / cfg["yolo"]["config_path"]).read_text(encoding="utf-8"))
     pc_cfg = yaml.safe_load((PROJECT_ROOT / cfg["patchcore"]["config_path"]).read_text(encoding="utf-8"))
+    dino_cfg = yaml.safe_load((PROJECT_ROOT / cfg["dinov2"]["config_path"]).read_text(encoding="utf-8"))
+    dino_dir = PROJECT_ROOT / cfg["dinov2"]["model_dir"]
+    dino_refs = dino_cfg["reference_artifacts"]
 
     checks = [
         (
@@ -56,6 +59,30 @@ def verify_all() -> bool:
             PROJECT_ROOT / cfg["patchcore"]["thresholds_path"],
             pc_cfg["thresholds_sha256"].upper(),
             None,
+        ),
+        (
+            "DINOv2 defect-crop embeddings",
+            dino_dir / dino_refs["defect_crop_embeddings"]["file"],
+            dino_refs["defect_crop_embeddings"]["sha256"].upper(),
+            dino_refs["defect_crop_embeddings"]["size_bytes"],
+        ),
+        (
+            "DINOv2 defect metadata CSV",
+            dino_dir / dino_refs["defect_metadata"]["file"],
+            dino_refs["defect_metadata"]["sha256"].upper(),
+            dino_refs["defect_metadata"]["size_bytes"],
+        ),
+        (
+            "DINOv2 whole-image embeddings",
+            dino_dir / dino_refs["whole_image_embeddings"]["file"],
+            dino_refs["whole_image_embeddings"]["sha256"].upper(),
+            dino_refs["whole_image_embeddings"]["size_bytes"],
+        ),
+        (
+            "DINOv2 whole-image metadata CSV",
+            dino_dir / dino_refs["whole_image_metadata"]["file"],
+            dino_refs["whole_image_metadata"]["sha256"].upper(),
+            dino_refs["whole_image_metadata"]["size_bytes"],
         ),
     ]
 
